@@ -1,5 +1,11 @@
 # Debugging tips
 
+### Load all Rails stuff, run code
+
+```
+be rails r you_script.rb
+```
+
 ### Run queue from console
 
 ```
