@@ -23,3 +23,8 @@ EmsRefresh.refresh(a)
 c.EmsCloud.first
 c.vm_create_evm_snapshot(vm)
 ```
+
+### Flush Memcache (sessions)
+```
+echo 'flush_all' | nc localhost 11211
+```
