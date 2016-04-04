@@ -34,4 +34,5 @@ echo 'flush_all' | nc localhost 11211
 vm = Vm.where(:name => 'cu-24x7')[2]
 vm.perf_capture('realtime', 3.days.ago.utc, Time.now.utc)
 vm.perf_rollup_range(3.days.ago, Time.now, 'daily')
+vm.perf_rollup_range("2010-04-03T00:00:00Z", "2010-04-03T24:00:00Z", 'daily', TimeProfile.first.id)
 ```
