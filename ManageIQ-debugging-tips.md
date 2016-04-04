@@ -28,3 +28,10 @@ c.vm_create_evm_snapshot(vm)
 ```
 echo 'flush_all' | nc localhost 11211
 ```
+
+### Perf ###
+```
+vm = Vm.where(:name => 'cu-24x7')[2]
+vm.perf_capture('realtime', 3.days.ago.utc, Time.now.utc)
+vm.perf_rollup_range(3.days.ago, Time.now, 'daily')
+```
