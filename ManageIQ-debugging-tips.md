@@ -39,6 +39,6 @@ vm.perf_rollup_range(3.days.ago.utc, Time.now.utc, 'hourly')
 The above should do. It should add the daily roll-ups to the queue.
 
 ```
-vm.perf_rollup_range(3.days.ago, Time.now, 'daily')
+vm.perf_rollup_range(3.days.ago, Time.now, 'daily', TimeProfile.last)
 vm.perf_rollup_range("2010-04-03T00:00:00Z", "2010-04-03T24:00:00Z", 'daily', TimeProfile.first.id)
 ```
