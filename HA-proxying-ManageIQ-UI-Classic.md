@@ -44,17 +44,34 @@ At least Apache HTTPD 2.4.5 is required.
 
 ## HA proxy configuration (work in progress)
 
-this is w/o websockets so far:
+At least HAproxy 1.5.x is needed.
 
 ```
-...
-frontend main
-    bind *:5000
-    default_backend             app
+defaults
+    mode                    http
+    log                     global
+    option                  httplog
+    option                  dontlognull
+    option http-server-close
+    option forwardfor       except 127.0.0.0/8
+    option                  redispatch
+    retries                 3
+    timeout http-request    10s
+    timeout queue           1m
+    timeout connect         10s
+    timeout client          1m
+    timeout server          1m
+    timeout http-keep-alive 10s
+    timeout check           10s
+    maxconn                 3000
 
-...
+frontend main
+    bind *:5000 ssl crt /etc/ssl/certs/dummy.crt
+    default_backend             app
+    reqadd X-Forwarded-Proto:\ https
 
 backend app
     balance     roundrobin
-    server  app1 192.168.122.81:80 check
+    server  app1 192.168.122.81:443 check ssl verify none
+
 ```
