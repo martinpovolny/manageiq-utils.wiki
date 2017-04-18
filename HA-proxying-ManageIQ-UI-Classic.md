@@ -4,6 +4,8 @@ You need at least the "Fine" release. Fixes have been done to
 * use relative URLs (w/o that you don't get past the login page),
 * to properly use `X_FORWARDED*` HTTP headers to calculate values for the CSP headers (notifications and remote consoles will not work w/o this)
 
+Disclaimer: these configs do not verify SSL and that should never be done in production. Please, make sure that you properly setup SSL certificates before going to production.
+
 ## Basic Apache mod_proxy_balance config
 
 At least Apache HTTPD 2.4.5 is required.
