@@ -42,3 +42,8 @@ The above should do. It should add the daily roll-ups to the queue.
 vm.perf_rollup_range(3.days.ago, Time.now, 'daily', TimeProfile.last)
 vm.perf_rollup_range("2010-04-03T00:00:00Z", "2010-04-03T24:00:00Z", 'daily', TimeProfile.first.id)
 ```
+
+### Notifications ###
+```
+Notification.create(:subject => Host.last, :type => 'host_provisioned', :initiator => User.find_by(:userid => 'admin'))
+```
