@@ -47,11 +47,13 @@ At least Apache HTTPD 2.4.5 is required.
   # normal ssh requests
   <Proxy balancer://cloudforms>
       BalancerMember https://192.168.122.81:443 ping=60 timeout=300 disablereuse=On
+      BalancerMember https://192.168.122.211:443 ping=60 timeout=300 disablereuse=On
   </Proxy>
 
   # separate proxy for websocket (notifications and remote consoles)
   <Proxy balancer://cloudforms_ws>
       BalancerMember wss://192.168.122.81:443 ping=60 timeout=300 disablereuse=On
+      BalancerMember wss://192.168.122.211:443 ping=60 timeout=300 disablereuse=On
   </Proxy>
 
   AllowEncodedSlashes NoDecode
@@ -95,5 +97,6 @@ frontend main
 backend app
     balance     roundrobin
     server  app1 192.168.122.81:443 check ssl verify none
+    server  app1 192.168.122.211:443 check ssl verify none
 
 ```
