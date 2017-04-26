@@ -6,6 +6,26 @@ You need at least the "Fine" release. Fixes have been done to
 
 Disclaimer: these configs do not verify SSL and that should never be done in production. Please, make sure that you properly setup SSL certificates before going to production.
 
+## ManageIQ configuration changes
+
+You need to configure the `:mem_cache_store` seen in `config/initializers/session_store.rb`.
+
+Can be done in `config/settings.yml` via the line
+`:session_store: cache`.
+
+This is the default, but it is important NOT to use the `:active_record_store` (sql) as you need memcache anyway.
+See issue: https://github.com/ManageIQ/manageiq/issues/14882
+
+Next you need to configure a shared Memcache server.
+That can be done in `config/settings.yml`
+```
+:session:
+  :memcache_server: 192.168.122.16:11211
+  :memcache_server_opts: "-l 0.0.0.0 -I 1M"
+```
+
+The server must listen on a public interface and the port (11211) must be open in the firewall.
+
 ## Basic Apache mod_proxy_balance config
 
 At least Apache HTTPD 2.4.5 is required.
