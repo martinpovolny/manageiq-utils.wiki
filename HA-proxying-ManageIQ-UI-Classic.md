@@ -6,6 +6,22 @@ You need at least the "Fine" release. Fixes have been done to
 
 Disclaimer: these configs do not verify SSL and that should never be done in production. Please, make sure that you properly setup SSL certificates before going to production.
 
+## ManageIQ setup
+
+To setup the 2nd, 3rd appliance I did:
+```
+cd  /var/www/miq/vmdb/
+rm -f REGION
+rm -f config/database.yml
+rm -rf $APPLIANCE_PG_DATA/*
+```
+
+and then
+```
+appliance_console_cli --hostname 192.168.122.16 --dbname vmdb_production --username root --password smartvm --fetch-key 192.168.122.16 -a smartvm
+```
+
+
 ## ManageIQ configuration changes
 
 You need to configure the `:mem_cache_store` seen in `config/initializers/session_store.rb`.
