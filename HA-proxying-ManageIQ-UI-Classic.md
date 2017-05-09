@@ -39,6 +39,7 @@ That can be done in `config/settings.yml`
   :memcache_server: 192.168.122.16:11211
   :memcache_server_opts: "-l 0.0.0.0 -I 1M"
 ```
+(The `memcache_server_opts` line is needed on the server running the memcached, the `memcache_server` is needed on all the other servers.)
 
 The server must listen on a public interface and the port (11211) must be open in the firewall.
 
