@@ -52,4 +52,4 @@ service httpd restart
 service evmserverd restart
 ```
 
-If testing in Google Chrome, REMOVE THE COOKIE. If you acccessed the web previously, Chrome remembers that the cookie was SSL-only and will not send it or change it when you revisit the page even though the server sends the cookie as not SSL-only.
+If testing in Google Chrome, REMOVE THE COOKIE. If you acccessed the web previously, Chrome remembers that the cookie was SSL-only and will not send it or change it when you revisit the page even though the server sends the cookie as not SSL-only. With Firefox you are ok.
