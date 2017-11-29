@@ -47,3 +47,14 @@ vm.perf_rollup_range("2010-04-03T00:00:00Z", "2010-04-03T24:00:00Z", 'daily', Ti
 ```
 Notification.create(:subject => Host.last, :type => 'host_provisioned', :initiator => User.find_by(:userid => 'admin'))
 ```
+
+### Create Generic Objects (GO) ###
+
+https://gist.github.com/martinpovolny/4d960e550a7838a9b04cb4d8396514b0
+
+### Create a OsProcess for working with "Running processes" ###
+
+```
+os = VmOrTemplate.find_by(:name => 'amaya1').operating_system
+OsProcess.new(:operating_system => os, :name => 'foobar.exe').save
+```
