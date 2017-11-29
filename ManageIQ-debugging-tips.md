@@ -2,7 +2,7 @@
 
 ### Load all Rails stuff, run code
 
-```sh
+```bash
 be rails r you_script.rb
 ```
 
