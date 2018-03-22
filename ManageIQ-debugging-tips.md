@@ -58,3 +58,11 @@ https://gist.github.com/martinpovolny/4d960e550a7838a9b04cb4d8396514b0
 os = VmOrTemplate.find_by(:name => 'amaya1').operating_system
 OsProcess.new(:operating_system => os, :name => 'foobar.exe').save
 ```
+
+### Update MiqRequests ###
+
+So that you have fresh stuff to filter.
+
+```
+echo "update miq_requests set created_on = created_on + (select now() - max(created_on) from miq_requests), updated_on = updated_on + (select now() - max(created_on) from miq_requests), fulfilled_on = fulfilled_on + (select now() - max(created_on) from miq_requests)" | bundle exec rails dbconsole
+```
